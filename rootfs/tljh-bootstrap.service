@@ -1,0 +1,15 @@
+[Unit]
+Description=Install TLJH on first boot of this container
+After=network-online.target tljh-users.service
+Wants=network-online.target
+ConditionPathExists=!/var/lib/tljh-bootstrap/.installed
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=0
+ExecStart=/usr/local/sbin/tljh-bootstrap.sh
+StandardOutput=journal+console
+
+[Install]
+WantedBy=multi-user.target

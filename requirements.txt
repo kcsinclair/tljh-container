@@ -1,0 +1,13 @@
+# Packages the netinv notebooks need in the TLJH shared user environment (/opt/tljh/user).
+# Installed automatically on a new container's first boot (tljh-bootstrap.sh); after editing
+# this file, run scripts/install-python-libs.sh to apply it to the running container.
+# Minimums match the project's uv.lock; >= rather than == because the container's Python
+# (3.12) is older than the project's, and exact pins can lack wheels there.
+
+duckdb>=1.5.5           # all SQL, parquet and Excel read/write
+httpx>=0.28.1           # CiscoIQ and ServiceNow APIs
+truststore>=0.10.4      # use the OS certificate store for HTTPS
+python-dotenv>=1.2.3    # API credentials from .env
+openpyxl>=3.1.5         # writing multi-sheet workbooks
+matplotlib>=3.11.2      # charts in Inventory-Report
+pyarrow>=25.0.1         # parquet / DataFrame interchange

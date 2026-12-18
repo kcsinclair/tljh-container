@@ -1,0 +1,8 @@
+[Unit]
+Description=Recreate TLJH Linux users from /home
+Before=jupyterhub.service tljh-bootstrap.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/tljh-users.sh
+[Install]
+WantedBy=multi-user.target

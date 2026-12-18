@@ -1,0 +1,6 @@
+.DS_Store
+.vscode/
+.env
+# Word exports of the docs
+*.docx
+~$*

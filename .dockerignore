@@ -1,0 +1,4 @@
+# Only these are needed to build the image
+*
+!requirements.txt
+!rootfs
